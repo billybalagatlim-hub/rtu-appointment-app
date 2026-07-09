@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - RTU Registrar Appointments</title>
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="admin.css?v=8">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <img src="images/rtu-logo.png" alt="Rizal Technological University logo" class="login-logo">
+    <h1>Admin Login</h1>
+    <p class="login-subtitle">Student Records and Admission Unit</p>
+    <div class="field">
+      <label for="loginUsername">Username</label>
+      <input type="text" id="loginUsername" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <div class="password-field">
+        <input type="password" id="loginPassword" autocomplete="current-password">
+        <button type="button" class="toggle-password-btn" data-target="loginPassword">Show</button>
+      </div>
+    </div>
+    <button type="button" id="loginBtn">Log In</button>
+    <div id="loginMessage" class="message error" style="display:none;"></div>
+  </div>
+</div>
+
+<div id="dashboard" class="container admin-container hidden">
+  <div class="admin-header">
+    <div class="site-title">
+      <img src="images/rtu-logo.png" alt="Rizal Technological University logo" class="site-logo">
+      <h1>Registrar Appointments</h1>
+    </div>
+    <div class="admin-header-actions">
+      <div class="notification-wrap">
+        <button type="button" id="notificationBtn" class="icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="notificationBadge" class="notification-badge hidden">0</span>
+        </button>
+        <div id="notificationPanel" class="notification-panel hidden">
+          <div class="notification-panel-header">
+            <span>New Appointments</span>
+            <button type="button" id="markAllReadBtn" class="text-btn">Mark all as read</button>
+          </div>
+          <div id="notificationList" class="notification-list">
+            <div class="notification-empty">No new appointments.</div>
+          </div>
+        </div>
+      </div>
+      <span id="currentUserLabel" class="current-user-label"></span>
+      <button type="button" id="logoutBtn" class="secondary-btn">Log Out</button>
+    </div>
+  </div>
+
+  <div class="tab-bar" id="tabBar">
+    <button type="button" class="tab-btn active" data-tab="appointments">Appointments</button>
+    <button type="button" class="tab-btn" data-tab="book">Book for Client</button>
+    <button type="button" class="tab-btn hidden" id="accountsTabBtn" data-tab="accounts">Admin Accounts</button>
+    <button type="button" class="tab-btn hidden" id="archiveTabBtn" data-tab="archive">Archive</button>
+  </div>
+
+  <div id="tab-appointments" class="tab-panel active">
+    <div class="form-card">
+      <div class="card-header">Filters</div>
+      <div class="card-body admin-filters">
+        <div class="field">
+          <label for="filterDate">Date</label>
+          <input type="date" id="filterDate">
+        </div>
+        <div class="field">
+          <label for="filterSearch">Search (name, email, queue #, code)</label>
+          <input type="text" id="filterSearch" placeholder="Type to search...">
+        </div>
+        <div class="field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="">All Statuses</option>
+            <option value="booked">Booked</option>
+            <option value="attended">Attended</option>
+            <option value="no-show">No Show</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field admin-filter-buttons">
+          <button type="button" id="todayBtn" class="secondary-btn">Today</button>
+          <button type="button" id="clearFilterBtn" class="secondary-btn">Show All</button>
+          <button type="button" id="exportBtn" class="secondary-btn">Export CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" id="capacityCard" style="display:none;">
+      <div class="card-header">Capacity Summary <span id="capacityDateLabel"></span></div>
+      <div class="card-body">
+        <div id="capacitySummary"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="card-header">Appointments <span id="resultCount"></span></div>
+      <div class="card-body">
+        <div id="adminMessage" class="message" style="display:none;"></div>
+        <div class="table-wrap">
+          <table id="appointmentsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department / Major</th>
+                <th>Documents</th>
+                <th>Queue #</th>
+                <th>Verification Code</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-book" class="tab-panel">
+    <div class="form-card">
+      <div class="card-header">Book Appointment for a Client</div>
+      <div class="card-body">
+        <p>Use this to set an appointment on behalf of a client (e.g. phone or walk-in requests). Follows the same capacity limits as the public form.</p>
+        <div class="admin-book-grid">
+          <div class="field">
+            <label for="bookLastName">Last Name *</label>
+            <input type="text" id="bookLastName">
+          </div>
+          <div class="field">
+            <label for="bookFirstName">First Name *</label>
+            <input type="text" id="bookFirstName">
+          </div>
+          <div class="field">
+            <label for="bookMiddleName">Middle Name</label>
+            <input type="text" id="bookMiddleName">
+          </div>
+          <div class="field">
+            <label for="bookEmail">Email *</label>
+            <input type="email" id="bookEmail">
+          </div>
+          <div class="field">
+            <label for="bookDepartment">Colleges *</label>
+            <select id="bookDepartment">
+              <option value="">Select Colleges</option>
+              <option value="College of Engineering">College of Engineering</option>
+              <option value="College of Business, Entrepreneurship and Accountancy">College of Business, Entrepreneurship and Accountancy</option>
+              <option value="College of Education">College of Education</option>
+              <option value="College of Arts and Sciences">College of Arts and Sciences</option>
+              <option value="Institute of Architecture">Institute of Architecture</option>
+              <option value="Institute of Computer Studies">Institute of Computer Studies</option>
+              <option value="Institute of Human Kinetics">Institute of Human Kinetics</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookMajor">Major *</label>
+            <select id="bookMajor">
+              <option value="">Select Major</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookClientCategory">Client Category *</label>
+            <select id="bookClientCategory">
+              <option value="Regular Client">Regular Client</option>
+              <option value="Person with Disability (PWD)">Person with Disability (PWD)</option>
+              <option value="Senior Citizen">Senior Citizen</option>
+              <option value="Pregnant">Pregnant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookDate">Appointment Date *</label>
+            <input type="date" id="bookDate">
+          </div>
+          <div class="field">
+            <label for="bookSlot">Appointment Time Slot *</label>
+            <select id="bookSlot">
+              <option value="">Select date first</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bookDocuments">Requested Documents * (hold Cmd/Ctrl to select multiple)</label>
+          <select id="bookDocuments" multiple size="6"></select>
+        </div>
+        <button type="button" id="bookSubmitBtn">Book Appointment</button>
+        <div id="bookMessage" class="message" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-accounts" class="tab-panel">
+    <div class="form-card">
+      <div class="card-header">Admin Accounts <span class="super-only-badge">Super Admin Only</span></div>
+      <div class="card-body">
+        <p>Create new admin accounts, or offboard (disable) an existing one. A disabled account can no longer log in, but can be re-enabled later.</p>
+
+        <div class="admin-book-grid">
+          <div class="field">
+            <label for="newAccountUsername">New account username *</label>
+            <input type="text" id="newAccountUsername" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="newAccountPassword">Password * (min. 6 characters)</label>
+            <div class="password-field">
+              <input type="password" id="newAccountPassword" autocomplete="new-password">
+              <button type="button" class="toggle-password-btn" data-target="newAccountPassword">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="newAccountRole">Role</label>
+            <select id="newAccountRole">
+              <option value="admin">Admin</option>
+              <option value="superadmin">Super Admin</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="createAccountBtn">Create Account</button>
+        <div id="accountMessage" class="message" style="display:none;"></div>
+
+        <div class="table-wrap" style="margin-top:24px;">
+          <table id="accountsTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="accountsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-archive" class="tab-panel">
+    <div class="form-card">
+      <div class="card-header">Archive <span class="super-only-badge">Super Admin Only</span></div>
+      <div class="card-body">
+        <p>Appointments removed from the main list land here instead of being permanently erased. Restore one back to the live list, or delete it permanently (no undo).</p>
+        <div id="archiveMessage" class="message" style="display:none;"></div>
+        <div class="table-wrap">
+          <table id="archiveTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Archived By</th>
+                <th>Archived At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="archiveBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js?v=8"></script>
+</body>
+</html>

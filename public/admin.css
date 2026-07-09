@@ -1,0 +1,451 @@
+/* --- Tab bar --- */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid #e3e3e3;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  margin-top: 0;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: #555;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+.tab-btn:hover {
+  background: #f6f6f6;
+  color: #111;
+}
+.tab-btn.active {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+  background: transparent;
+}
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+}
+
+/* --- Password show/hide toggle --- */
+/* The eye icon sits inside the input itself, so the input needs relative
+   positioning from its wrapper and right-side padding to leave room for
+   the icon. The padding-right selector below matches the specificity of
+   the base .field input[type="password"] rule in styles.css exactly, so
+   the tie is broken by load order (this file loads after styles.css) —
+   otherwise the more specific base rule would silently win and this
+   padding would never actually apply. */
+.password-field {
+  position: relative;
+  display: block;
+}
+.password-field input[type="password"],
+.password-field input[type="text"] {
+  padding-right: 36px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.toggle-password-btn {
+  position: absolute !important;
+  top: 50% !important;
+  right: 10px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #5f6368 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 0;
+}
+.toggle-password-btn:hover {
+  color: #1a73e8;
+  background: transparent;
+}
+.toggle-password-btn svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+
+/* .hidden (in styles.css) and .login-screen's own display:flex were tied
+   in CSS specificity, and since this file loads after styles.css in
+   admin.html, this file was winning the tie — meaning JS adding the
+   .hidden class never actually hid the login screen, so both screens
+   showed at once. These two rules force .hidden to always win here. */
+#loginScreen.hidden {
+  display: none !important;
+}
+#dashboard.hidden {
+  display: none !important;
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #f2f2f2;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 36px 32px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.login-logo {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  margin: 0 auto 16px;
+  display: block;
+}
+.login-card h1 {
+  font-size: 22px;
+  margin: 0 0 4px 0;
+}
+.login-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 24px 0;
+}
+.login-card .field {
+  text-align: left;
+  margin-bottom: 16px;
+}
+.login-card .field label {
+  font-size: 14px;
+}
+.login-card input[type="text"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d1d1d1;
+  border-radius: 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.login-card button {
+  width: 100%;
+}
+
+/* --- Dashboard layout --- */
+.admin-container {
+  max-width: 1300px;
+}
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.admin-header .site-title {
+  margin-bottom: 0;
+}
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.current-user-label {
+  font-size: 14px;
+  color: #444;
+}
+.current-user-label b {
+  color: #111;
+}
+.super-only-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fef7e0;
+  color: #b06000;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.role-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.role-admin { background: #e8f0fe; color: #1a56db; }
+.role-superadmin { background: #f3e8fd; color: #7b2ff7; }
+.admin-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 160px auto;
+  gap: 18px;
+  align-items: end;
+}
+@media (max-width: 900px) {
+  .admin-filters {
+    grid-template-columns: 1fr;
+  }
+}
+.admin-filters select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d1d1d1;
+  border-radius: 12px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+/* --- Notification bell --- */
+.notification-wrap {
+  position: relative;
+}
+.icon-btn {
+  position: relative;
+  margin-top: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #d1d1d1;
+  border-radius: 50%;
+  background: #fff;
+  color: #444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover {
+  background: #f2f2f2;
+}
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #c5221f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.notification-badge.hidden {
+  display: none;
+}
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 340px;
+  max-height: 420px;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  overflow: hidden;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+}
+.notification-panel.hidden {
+  display: none;
+}
+.notification-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  font-weight: 700;
+  font-size: 14px;
+}
+.text-btn {
+  margin-top: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1a73e8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.text-btn:hover {
+  text-decoration: underline;
+}
+.notification-list {
+  overflow-y: auto;
+  max-height: 360px;
+}
+.notification-empty {
+  padding: 24px 14px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+.notification-item {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f2f2f2;
+  cursor: pointer;
+  background: #fff;
+  border-left: 3px solid #1a73e8;
+}
+.notification-item:hover {
+  background: #f6f6f6;
+}
+.notification-item .notif-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #111;
+}
+.notification-item .notif-meta {
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+}
+.admin-filter-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin-book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+@media (max-width: 700px) {
+  .admin-book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.secondary-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border: 1px solid #d1d1d1;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.secondary-btn:hover {
+  background: #f2f2f2;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead th {
+  text-align: left;
+  background: #f6f6f6;
+  padding: 10px 12px;
+  border-bottom: 2px solid #e3e3e3;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+tbody tr:hover {
+  background: #fafafa;
+}
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.status-booked { background: #e8f0fe; color: #1a56db; }
+.status-attended { background: #e6f4ea; color: #137333; }
+.status-no-show { background: #fef7e0; color: #b06000; }
+.status-cancelled { background: #fce8e6; color: #c5221f; }
+.row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+}
+.row-actions select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d1;
+  font-size: 13px;
+}
+.row-actions button {
+  margin-top: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.delete-btn {
+  background: #c5221f;
+}
+.capacity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.capacity-pill {
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.capacity-pill.full {
+  background: #fce8e6;
+  border-color: #f3b4b0;
+}
+.capacity-day-summary {
+  font-weight: 700;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+@media (max-width: 900px) {
+  .admin-filters {
+    grid-template-columns: 1fr;
+  }
+}

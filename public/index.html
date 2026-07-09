@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTU Registrar Appointment Request Form</title>
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+<div class="container">
+  <div class="site-title">
+    <img src="images/rtu-logo.png" alt="Rizal Technological University logo" class="site-logo">
+    <h1>Student Records and Admission Unit Appointment Form</h1>
+  </div>
+  <form id="requestForm">
+    <div id="formSections">
+      <div class="form-card">
+        <div class="card-header">Requested Documents</div>
+        <div class="card-body">
+          <div class="field">
+            <label>Requested Documents *</label>
+            <div class="doc-row">
+              <label><input type="checkbox" id="docTOR"> Transcript of Records (TOR)</label>
+            </div>
+            <div class="doc-row">
+              <label><input type="checkbox" id="docTransfer"> Transfer Credentials</label>
+            </div>
+            <div class="doc-row">
+              <label><input type="checkbox" id="docCertification"> Certification</label>
+            </div>
+            <div class="doc-row">
+              <label><input type="checkbox" id="docDiploma"> Diploma</label>
+            </div>
+            <div class="doc-row">
+              <label><input type="checkbox" id="docCAV"> Certification, Authentication and Verification (CAV)</label>
+            </div>
+          </div>
+
+          <div id="torSection" class="section">
+            <h3>Transcript of Records (TOR)</h3>
+            <div class="doc-row"><label><input type="checkbox" value="TOR - Employment Purposes"> Employment Purposes</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="TOR - Evaluation Purposes"> Evaluation Purposes</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="TOR - Reference Purposes"> Reference Purposes</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="TOR - Board Exam"> Board Exam</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="TOR - Further Studies (Masters/Doctorate)"> Further Studies (Masters/Doctorate)</label></div>
+            <div class="doc-row"><label><input type="checkbox" id="torOthersCheck" value="TOR - Others"> Others</label></div>
+            <div class="field hidden" id="torOthersField">
+              <label for="torOthers">Please specify</label>
+              <input type="text" id="torOthers">
+            </div>
+          </div>
+
+          <div id="transferSection" class="section">
+            <h3>Transfer Credentials</h3>
+            <div class="radio-group">
+              <label><input type="radio" name="transferType" value="Honorable Dismissal Package (HD, TCG and TOR)"> Honorable Dismissal Package (HD, TCG and TOR)</label>
+              <label><input type="radio" name="transferType" value="Transcript of Records and Certificate of Transfer Credentials (Honorable Dismissal)"> Transcript of Records and Certificate of Transfer Credentials (Honorable Dismissal)</label>
+            </div>
+          </div>
+
+          <div id="certificationSection" class="section">
+            <h3>Certification</h3>
+            <div class="doc-row"><label><input type="checkbox" value="Certification - True Copy of Grades (TCG)"> True Copy of Grades (TCG)</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="Certification - GWA"> GWA</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="Certification - Certificate of Enrollment"> Certificate of Enrollment</label></div>
+            <div class="doc-row"><label><input type="checkbox" value="Certification - Certificate of Graduation"> Certificate of Graduation</label></div>
+            <div class="doc-row"><label><input type="checkbox" id="certOthersCheck" value="Certification - Others"> Others</label></div>
+            <div class="field hidden" id="certOthersField">
+              <label for="certificationOthers">Please specify needed certification</label>
+              <input type="text" id="certificationOthers">
+            </div>
+          </div>
+
+          <div id="diplomaSection" class="section">
+            <h3>Diploma</h3>
+            <p>For duplicate copy, provide Affidavit of Loss.</p>
+            <input type="hidden" id="diplomaNote" value="For duplicate copy, provide Affidavit of Loss.">
+          </div>
+
+          <div id="cavSection" class="section">
+            <h3>Certification, Authentication and Verification (CAV)</h3>
+            <div class="radio-group">
+              <label><input type="radio" name="cavType" value="Local"> Local</label>
+              <label><input type="radio" name="cavType" value="Abroad (with Certified True Copy)"> Abroad (with Certified True Copy)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="card-header">Appointment Schedule</div>
+        <div class="card-body">
+          <div class="appointment-title">Date and Time</div>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch available"></span><span>Available</span></div>
+            <div class="legend-item"><span class="swatch full"></span><span>Not Available</span></div>
+          </div>
+          <div class="calendar-shell">
+            <div class="calendar-controls">
+              <div class="calendar-control-box">
+                <button type="button" class="nav-btn" id="prevMonthBtn">&#8249;</button>
+                <div class="control-value" id="calendarMonthLabel"></div>
+                <button type="button" class="nav-btn" id="nextMonthBtn">&#8250;</button>
+              </div>
+              <div class="calendar-control-box">
+                <button type="button" class="nav-btn" id="prevYearBtn">&#8249;</button>
+                <div class="control-value" id="calendarYearLabel"></div>
+                <button type="button" class="nav-btn" id="nextYearBtn">&#8250;</button>
+              </div>
+            </div>
+            <div class="calendar-divider"></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <div class="time-section">
+            <div class="time-title" id="slotPanelTitle">Select Time</div>
+            <div class="time-grid" id="slotGrid"></div>
+          </div>
+          <div class="selection-box">
+            <div class="field" style="margin-top:20px;">
+              <label>Selected Appointment Date</label>
+              <input type="text" id="appointmentDateDisplay" readonly placeholder="Select an available date from the calendar">
+              <input type="hidden" id="appointmentDate">
+            </div>
+            <div class="field">
+              <label>Selected Appointment Time Slot</label>
+              <input type="text" id="appointmentSlotDisplay" readonly placeholder="Select an available time slot">
+              <input type="hidden" id="appointmentSlot">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="card-header">Student Information</div>
+        <div class="card-body">
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" required>
+          </div>
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" required>
+          </div>
+          <div class="field">
+            <label for="middleName">Middle Name</label>
+            <input type="text" id="middleName">
+          </div>
+          <div class="field">
+            <label for="emailAddress">Email *</label>
+            <input type="email" id="emailAddress" required>
+          </div>
+          <div class="field">
+            <label for="department">Colleges *</label>
+            <select id="department" required>
+              <option value="">Select Colleges</option>
+              <option value="College of Engineering">College of Engineering</option>
+              <option value="College of Business, Entrepreneurship and Accountancy">College of Business, Entrepreneurship and Accountancy</option>
+              <option value="College of Education">College of Education</option>
+              <option value="College of Arts and Sciences">College of Arts and Sciences</option>
+              <option value="Institute of Architecture">Institute of Architecture</option>
+              <option value="Institute of Computer Studies">Institute of Computer Studies</option>
+              <option value="Institute of Human Kinetics">Institute of Human Kinetics</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="majorLabel" for="Major">Major *</label>
+            <select id="Major" required>
+              <option value="">Select Major</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Client Category *</label>
+            <div class="radio-group">
+              <label><input type="radio" name="clientCategory" value="Regular Client" required> Regular Client</label>
+              <label><input type="radio" name="clientCategory" value="Person with Disability (PWD)"> Person with Disability (PWD)</label>
+              <label><input type="radio" name="clientCategory" value="Senior Citizen"> Senior Citizen</label>
+              <label><input type="radio" name="clientCategory" value="Pregnant"> Pregnant</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Review Details</button>
+    </div>
+
+    <div id="confirmBox" class="section">
+      <h3>Confirm Appointment Details</h3>
+      <div id="confirmContent"></div>
+      <button type="button" id="confirmSubmitBtn">Confirm and Submit</button>
+      <button type="button" id="editBtn">Edit</button>
+    </div>
+  </form>
+  <div id="messageBox" class="message"></div>
+</div>
+
+<div id="privacyOverlay">
+  <div id="privacyBox">
+    <h2>Data Privacy Notice</h2>
+    <p>In accordance with Republic Act No. 10173, also known as the Data Privacy Act of 2012, the Student Records and Admission Unit (SRAU) of Rizal Technological University collects and processes your personal information for appointment scheduling, verification, communication, and document processing purposes.</p>
+    <p>The information collected through this system includes your name, email address, department, course, requested documents, appointment details, and related information necessary for official university transactions.</p>
+    <p>All collected information shall be treated with strict confidentiality and accessed only by authorized university personnel.</p>
+    <p>By proceeding, you voluntarily consent to the collection, processing, storage, and use of your personal data for official university purposes.</p>
+    <div id="privacyActions">
+      <label><input type="checkbox" id="privacyCheck"> I have read and agree to the Data Privacy Notice.</label>
+      <button id="agreeBtn" disabled>Proceed to Appointment Form</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=7"></script>
+</body>
+</html>
